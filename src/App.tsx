@@ -2,6 +2,10 @@ import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import Webcam from "react-webcam";
 
+interface IPhoto {
+  url: string;
+}
+
 const App = () => {
   const webcameraRef = useRef<null | Webcam>(null);
   const [imageURL, setImageURL] = useState<string>("");
@@ -57,7 +61,7 @@ const App = () => {
         <img src={imageURL} alt="" />
       </div>
       <div className="list">
-        {pictures.map((item) => (
+        {pictures.map((item: IPhoto) => (
           <img src={item.url} alt="" />
         ))}
       </div>
